@@ -1,3 +1,132 @@
+# Introduction
+
+## Product Description:
+The project entails a bank account management system which is designed to handle the creation and management of customer bank accounts.  
+The purpose of this project was carrying out an upgrade to the underlying system that introduces new functionalities such as adding a “country” field to the account data and displaying a homepage at the root URL of the web application.  
+This project enables better user experience and supports international banking features.
+
+## Objectives:
+- Develop and deploy a scalable web application.
+- Provide a user-friendly interface for account creation and management.
+- Allow the submission of a “country” field in account data.
+- Deploy a User Acceptance Testing (UAT) environment for testing purposes.
+
+## Important Features and Capabilities:
+- Home page display at the root URL.
+- Country field added to bank accounts.
+- Backend integration with a PostgreSQL database.
+- Frontend developed using Vue.js.
+- Infrastructure built on Azure using App Services and PostgreSQL.
+
+## Assumptions and Constraints
+
+### Assumptions:
+The following assumptions are made in the design and development of the software:
+
+1. **Availability of a hardware/software platform:**
+   - It is assumed that all necessary hardware (e.g., development machines) and software (e.g., required development tools, SDKs, libraries) will be available throughout the project lifecycle and provided by the student developing it.
+   - The project assumes the continuous availability of the Azure platform for deployment and testing and sponsorship by IE University for the paid deployment possibilities.
+
+2. **Developments in technology:**
+   - The project assumes no major technological disruptions during the 6-week development and deployment timeline that would impact the chosen technology stack (e.g., Flask for the backend, Vue.js for the frontend, and Azure for deployment). This comes after major technological disruptions have wreaked havoc this year. The continued availability of Azure is crucial.
+
+3. **Availability of personnel:**
+   - The project assumes that all necessary team members (developers, testers, and DevOps engineers—who are concentrated to the single student, Els, taking care of all of this) will be available throughout the development phase with no extended absences (such as sickness) that could delay the project as the submission deadline is not flexible.
+
+4. **Availability of specific equipment:**
+   - It is assumed that any required equipment or infrastructure such as access to cloud resources (Azure) will remain available and will not face limitations that could impact the project.
+
+### Constraints:
+The following constraints are imposed on the design of the software:
+
+1. **Standards (including hardware and software) imposed on the solution:**
+   - The system must adhere to Azure deployment standards ensuring compatibility with Azure services such as App Services and PostgreSQL.
+   - The software should comply with general web application security standards ensuring secure communication (HTTPS) and secure handling of sensitive data.
+
+2. **Schedule:**
+   - The UAT environment must be deployed within a strict 6-week timeline from the start of development. Any delays beyond this period will impact the delivery of the project.
+
+3. **Budget:**
+   - There is no budget constraint for this project since it is being sponsored by Azure development credits, meaning all development and deployment costs on Azure are covered.
+
+4. **Preferred Software Programming Languages:**
+   - The backend is developed using Python (Flask) while the frontend is developed using JavaScript (Vue.js). These technologies have been selected and must remain consistent throughout the development process.
+
+5. **Required Development Tools:**
+   - The project will use GitHub for version control, CI/CD pipelines (GitHub Actions), and Azure for deployment.
+   - Required testing tools include pytest for backend unit and functional tests and Flake8 for linting.
+
+6. **Handling of Security Requirements:**
+   - The system must ensure secure data transmission using HTTPS for all API interactions.
+   - Sensitive data (e.g., database credentials, API keys) must be securely stored using Azure Key Vault or environment variables.
+
+7. **Potential Risks:**
+   - The main risk to the project is the failure to meet the 6-week timeline, which could delay the User Acceptance Testing phase and overall project deployment.
+   - There is also a risk of technological disruptions or service outages on Azure, which could impact deployment and testing.
+
+8. **Policy and Regulation:**
+   - The system must comply with any applicable data privacy regulations (e.g., GDPR, depending on the target user base), especially in handling sensitive user data.
+
+## General System Description
+
+### System Context
+The proposed bank account management system consists of three main components: the **Frontend**, the **Backend**, and the **Database**. Each component plays a specific role in the overall architecture of the system.
+
+- **Frontend (Vue.js):**  
+  - **Function:** The frontend is responsible for rendering the user interface and allowing users to interact with the system (e.g., creating, updating, and deleting bank accounts).
+  - **Interface:** The frontend communicates with the backend through HTTP requests (using REST API endpoints). It sends data such as form submissions (for creating and updating accounts) and receives data (e.g., account details) from the backend.
+
+- **Backend (Flask API):**  
+  - **Function:** The backend acts as the core processing engine. It processes requests from the frontend, performs business logic, and interacts with the database.
+  - **Interface:** The backend exposes RESTful API endpoints for the frontend to communicate with. It validates inputs, handles CRUD operations, and communicates with the database.
+
+- **Database (PostgreSQL):**  
+  - **Function:** The database stores persistent data such as user bank accounts, account details (balance, currency, country), and other relevant information.
+  - **Interface:** The database interfaces with the backend using SQL queries executed through an ORM (SQLAlchemy), where data is queried, inserted, updated, or deleted.
+
+### Infrastructure Architecture Design
+The system is deployed across multiple environments: local development, cloud development (on Azure), and user acceptance testing (UAT). Below is a description of each environment’s infrastructure and architecture.
+
+#### Infrastructure Components:
+- **Azure App Service (Web Apps):**
+  - **Function:** Hosts the frontend (Vue.js) and backend (Flask API) as web applications.
+  - **Configuration:** Each environment (Dev, UAT) runs a separate instance of Azure App Service to ensure isolation and scalability. For production, an additional instance may be deployed.
+
+- **Azure Database for PostgreSQL:**
+  - **Function:** Serves as the relational database for storing all bank account data.
+  - **Configuration:** A separate database instance is provisioned for each environment (Dev, UAT, etc.) to ensure data isolation and maintain security.
+
+# Environments Design
+
+The system will require three main environments: **Local Development**, **Cloud Development**, and **User Acceptance Testing (UAT)**. Each environment serves a specific purpose during the software development lifecycle.
+
+## 1. Local Development Environment:
+
+- **Purpose**: Used by developers to write, run, and test code on their local machines.
+- **Components**:
+  - Local instance of the backend (Flask) and frontend (Vue.js).
+  - A local PostgreSQL database for testing and development purposes.
+- **Configuration**: Developers will use Docker or similar container technologies to simulate the production environment locally.
+
+## 2. Cloud Development Environment (Dev):
+
+- **Purpose**: A shared cloud-based environment used for team development and integration testing.
+- **Components**:
+  - **Frontend**: Hosted on Azure App Service.
+  - **Backend**: Hosted on Azure App Service.
+  - **Database**: Azure Database for PostgreSQL.
+- **Configuration**: This environment mirrors the UAT and Production environments closely, allowing developers to test the system in a cloud environment.
+
+## 3. User Acceptance Test (UAT) Environment:
+
+- **Purpose**: A dedicated environment for business analysts or testers to perform User Acceptance Testing.
+- **Components**:
+  - **Frontend**: Hosted on Azure App Service.
+  - **Backend**: Hosted on Azure App Service.
+  - **Database**: Azure Database for PostgreSQL.
+- **Configuration**: The UAT environment has its own separate instance of the web app and database to ensure data isolation. It mirrors the production environment, allowing for testing before production releases.
+
+
 ## Functional requirements
 
 | Requirement ID | Description | Engineering Algorithms/Business Rules | Source of Inputs | Range of Validity/Validation | Processing Requirements | Outputs Required |
@@ -122,3 +251,19 @@
 | **Preconditions**   | The user must be on the bank accounts page and able to access the account creation form.                                                    |
 | **Postconditions**  | A new bank account is created and stored in the system.                                                                                    |
 | **Business Rules**  | - The user must provide valid values for name, currency, and country. <br> - The system automatically assigns a unique account number.       |
+
+## Entity relationship diagram
+
+<img width="200" alt="Screenshot 2024-10-14 at 13 32 40" src="https://github.com/user-attachments/assets/242ff454-3961-4f14-ad25-9ee14f76ed0f">
+
+Data flow diagram
+<img width="1150" alt="Screenshot 2024-10-14 at 13 33 20" src="https://github.com/user-attachments/assets/f0824e5f-8660-4930-8c9d-2716445afea3">
+
+Software Quality Assurance (SQA) requirements
+
+Test plan
+
+TODO: The following Test Plan sections contain a project-specific description of testing for this project.
+
+Testing Approach: A general overview of the plan for testing the entire system is given here. Included are how each major group of software features will be tested, major testing activities, techniques, and testing tools to be used.
+Tests to be Performed: This describe a detailed explanation of the tests that have been developed for the system, including links to each of the tests and to the test results.
