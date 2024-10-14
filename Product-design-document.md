@@ -259,7 +259,7 @@ The system will require three main environments: **Local Development**, **Cloud 
 <img width="200" alt="Screenshot 2024-10-14 at 13 32 40" src="https://github.com/user-attachments/assets/242ff454-3961-4f14-ad25-9ee14f76ed0f">
 
 Data flow diagram
-<img width="1150" alt="Screenshot 2024-10-14 at 13 33 20" src="https://github.com/user-attachments/assets/f0824e5f-8660-4930-8c9d-2716445afea3">
+![Blank diagram](https://github.com/user-attachments/assets/32773ca5-649c-4f16-af74-5293e944b75e)
 
 Software Quality Assurance (SQA) requirements
 
