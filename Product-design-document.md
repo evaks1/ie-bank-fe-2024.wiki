@@ -294,10 +294,10 @@ The release strategy for the IE Bank system involves a structured deployment pro
 
 <img width="200" alt="Screenshot 2024-10-14 at 13 32 40" src="https://github.com/user-attachments/assets/242ff454-3961-4f14-ad25-9ee14f76ed0f">
 
-Data flow diagram
+## Data flow diagram
 ![Blank diagram](https://github.com/user-attachments/assets/32773ca5-649c-4f16-af74-5293e944b75e)
 
-Software Quality Assurance (SQA) requirements
+# Software Quality Assurance (SQA) requirements
 
 ## Testing Approach: Overview
 
@@ -335,6 +335,7 @@ Current testing is executable via pytest and test cases are highlighted below, w
 | TC-Unit-01 | Account Model Initialization and Field Validation | 1. Initialize a new Account instance with:<br>   - name: "John Doe"<br>   - currency: "€"<br>   - country: "US"<br>2. Assert all field values<br>3. Verify account number generation<br>4. Check initial balance<br>5. Validate status setting<br>6. Confirm timestamp creation | 1. account.name == "John Doe"<br>2. account.currency == "€"<br>3. account.country == "US"<br>4. account.account_number is not None and is unique<br>5. account.balance == 0.0<br>6. account.status == "Active"<br>7. account.created_at is not None and is a valid timestamp | FR-01 |
 
 These test cases are comprehensive and provide a 80% coverage of the code, with a 92% coverage of models.py, 78% of routes.py and 74% of **init**.py, ensuring fairly even coverage between all components of iebank_api. All of the tests pass and the code was tested throughout the initial development process and periodically changed to be in accordance to functional requirements and pass the tests. The functional requirements for which the tests were made were prioritized by the developer as they carry the most weight in ensuring the correct functioning of the application by her regard.
+
 <img width="578" alt="Screenshot 2024-10-14 at 15 11 49" src="https://github.com/user-attachments/assets/4bb29eeb-2e25-4177-83f0-64f3f00a8809">
 <img width="835" alt="Screenshot 2024-10-14 at 15 12 53" src="https://github.com/user-attachments/assets/ae567aeb-ced7-4a13-88d7-f144d96bffa1">
 <img width="851" alt="Screenshot 2024-10-14 at 15 13 11" src="https://github.com/user-attachments/assets/bad2f8e6-1795-48d9-81d8-c4e027ee80c0">
