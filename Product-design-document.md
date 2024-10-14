@@ -261,9 +261,43 @@ Data flow diagram
 
 Software Quality Assurance (SQA) requirements
 
-Test plan
+## Testing Approach: Overview
 
-TODO: The following Test Plan sections contain a project-specific description of testing for this project.
+The current testing approach ensures comprehensive coverage of both **functional** aspects of the bank account management system. The focus is on validating that all key features of the system, including account creation, retrieval, updating, and deletion, function as expected. The overall strategy includes:
 
-Testing Approach: A general overview of the plan for testing the entire system is given here. Included are how each major group of software features will be tested, major testing activities, techniques, and testing tools to be used.
-Tests to be Performed: This describe a detailed explanation of the tests that have been developed for the system, including links to each of the tests and to the test results.
+1. **Unit Testing**
+
+   Tests individual components, such as the Account model, ensuring that fields and methods work as intended. Unit tests check that the internal logic for account creation, validation, and handling is accurate and aligns with the functional requirements.
+
+2. **Functional Testing**
+
+   Validates the functionality of the system based on the **functional requirements (FRs)** provided. This involves testing the application's API for CRUD operations, ensuring correct data flow between the frontend and backend, and handling errors such as invalid inputs or missing data.
+
+For future purposes testing of non-functional aspects of the systems will be integrated to ensure that the key features not only function but also maintain performance, security, and reliability under various scenarios.
+
+Current testing is executable via pytest and test cases are highlighted below, with regards to the functional requirements they are testing against. The purpose of functional testing via pytest was to get or exceed 80% coverage which I succeeded in (see screenshots of coverage report below)
+
+## Functional Test Cases for Bank Account Management System
+
+| Test Case ID | Description | Preconditions | Test Steps | Expected Result | Tested FR |
+|--------------|-------------|---------------|------------|-----------------|-----------|
+| TC-01 | Get All Accounts (Basic Response Check) | System is running and accessible | 1. Send GET request to /accounts endpoint | 1. Response status code is 200 OK<br>2. Response body contains a list (even if empty) | FR-02 |
+| TC-02 | Get All Accounts with Data Validation | 1. System is running and accessible<br>2. No existing accounts in the system | 1. Create account for Alice using POST /accounts<br>2. Create account for Bob using POST /accounts<br>3. Send GET request to /accounts endpoint | 1. Response status code is 200 OK<br>2. Response body contains at least two accounts<br>3. Alice and Bob's accounts are present in the response<br>4. Account details (name, currency, country) match the created accounts | FR-02 |
+| TC-03 | Create Account (Valid Data) | System is running and accessible | 1. Send POST request to /accounts with valid data:<br>   {<br>     "name": "John Doe",<br>     "currency": "USD",<br>     "country": "US"<br>   } | 1. Response status code is 200 OK<br>2. Response body contains the created account details<br>3. Account details match the input data<br>4. Account has a unique account number<br>5. Initial balance is 0.0<br>6. Account status is "Active"<br>7. created_at timestamp is present and valid | FR-01 |
+| TC-04 | Create Account with Missing Fields | System is running and accessible | 1. Send POST request to /accounts with missing country:<br>   {<br>     "name": "Jane Doe",<br>     "currency": "EUR"<br>   } | 1. Response status code is 400 Bad Request<br>2. Response body contains an error message indicating missing field | FR-07 |
+| TC-05 | Get Specific Account by ID | 1. System is running and accessible<br>2. At least one account exists in the system | 1. Create a new account for Charlie using POST /accounts<br>2. Extract the account_id from the response<br>3. Send GET request to /accounts/{account_id} | 1. Response status code is 200 OK<br>2. Response body contains Charlie's account details<br>3. Account details (name, currency, country) match the created account | FR-03 |
+| TC-06 | Update Account | 1. System is running and accessible<br>2. At least one account exists in the system | 1. Create a new account for Dave using POST /accounts<br>2. Extract the account_id from the response<br>3. Send PUT request to /accounts/{account_id} with updated data:<br>   {<br>     "name": "David Smith",<br>     "country": "CA"<br>   } | 1. Response status code is 200 OK<br>2. Response body contains updated account details<br>3. Name is changed to "David Smith"<br>4. Country is changed to "CA"<br>5. Other fields (currency, balance, status) remain unchanged | FR-04 |
+| TC-07 | Delete Account | 1. System is running and accessible<br>2. At least one account exists in the system | 1. Create a new account for Eve using POST /accounts<br>2. Extract the account_id from the response<br>3. Send DELETE request to /accounts/{account_id}<br>4. Send GET request to /accounts/{account_id} | 1. DELETE response status code is 204 No Content<br>2. Subsequent GET request returns 404 Not Found | FR-05 |
+| TC-08 | Delete Non-Existent Account | System is running and accessible | 1. Send DELETE request to /accounts/99999 (assuming this ID doesn't exist) | 1. Response status code is 404 Not Found<br>2. Response body contains an error message indicating account not found | FR-10 |
+
+## Unit Test Case: Create Account (Account Model)
+
+| Test Case ID | Description | Test Steps | Expected Results | Tested FR |
+|--------------|-------------|------------|------------------|-----------|
+| TC-Unit-01 | Account Model Initialization and Field Validation | 1. Initialize a new Account instance with:<br>   - name: "John Doe"<br>   - currency: "€"<br>   - country: "US"<br>2. Assert all field values<br>3. Verify account number generation<br>4. Check initial balance<br>5. Validate status setting<br>6. Confirm timestamp creation | 1. account.name == "John Doe"<br>2. account.currency == "€"<br>3. account.country == "US"<br>4. account.account_number is not None and is unique<br>5. account.balance == 0.0<br>6. account.status == "Active"<br>7. account.created_at is not None and is a valid timestamp | FR-01 |
+
+These test cases are comprehensive and provide a 80% coverage of the code, with a 92% coverage of models.py, 78% of routes.py and 74% of **init**.py, ensuring fairly even coverage between all components of iebank_api. All of the tests pass and the code was tested throughout the initial development process and periodically changed to be in accordance to functional requirements and pass the tests. The functional requirements for which the tests were made were prioritized by the developer as they carry the most weight in ensuring the correct functioning of the application by her regard.
+<img width="578" alt="Screenshot 2024-10-14 at 15 11 49" src="https://github.com/user-attachments/assets/4bb29eeb-2e25-4177-83f0-64f3f00a8809">
+<img width="835" alt="Screenshot 2024-10-14 at 15 12 53" src="https://github.com/user-attachments/assets/ae567aeb-ced7-4a13-88d7-f144d96bffa1">
+<img width="851" alt="Screenshot 2024-10-14 at 15 13 11" src="https://github.com/user-attachments/assets/bad2f8e6-1795-48d9-81d8-c4e027ee80c0">
+
