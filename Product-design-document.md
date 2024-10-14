@@ -8,14 +8,14 @@ This project enables better user experience and supports international banking f
 ## Objectives:
 - Develop and deploy a scalable web application.
 - Ensure efficient development on Github
-- Provide a user-friendly interface for account creation and management.
+- Provide a user-friendly interface for welcoming the user that redirects them to the account creation and management interface.
 - Allow the submission of a “country” field in account data.
 - Deploy a User Acceptance Testing (UAT) environment for testing purposes.
 
 ## Important Features and Capabilities:
 - Home page display at the root URL.
 - Country field added to bank accounts.
-- Backend integration with a PostgreSQL database.
+- Backend integration with a PostgreSQL database for UAT and DEV environments, integration with SQLAlchemy local database for local environment.
 - Frontend developed using Vue.js.
 - Infrastructure built on Azure using App Services and PostgreSQL.
 
@@ -41,7 +41,7 @@ The following assumptions are made in the design and development of the software
 The following constraints are imposed on the design of the software:
 
 1. **Standards (including hardware and software) imposed on the solution:**
-   - The system must adhere to Azure deployment standards ensuring compatibility with Azure services such as App Services and PostgreSQL.
+   - The system must adhere to Azure deployment standards ensuring compatibility with Azure services (and be deployable via a B1 plan). They also have to adhere to and be compatible with the specific Azure setup required for this project, OS: Linux-based servers running Ubuntu 22.04 LTS. DB: PostgreSQL Flexible Server on Azure, configured with 1 vCore, 2 GiB memory, and 640 max IOPS.
    - The software should comply with general web application security standards ensuring secure communication (HTTPS) and secure handling of sensitive data.
    - The specific Frontend and Backend development strategy and tools were given to the student, with very little variation ability from those guidelines. This constraints the student from using different languages for front or backend, or makes it very difficult. Also as the overall system setup was given to the student, very little varying from it is possible.
 
@@ -91,11 +91,11 @@ The proposed bank account management system consists of three main components: t
 The system is deployed across multiple environments: local development, cloud development (on Azure), and user acceptance testing (UAT). Below is a description of each environment’s infrastructure and architecture.
 
 #### Infrastructure Components:
-- **Azure App Service (Web Apps):**
+- **Azure App Service (Web Apps) for UAT and DEV deployments:**
   - **Function:** Hosts the frontend (Vue.js) and backend (Flask API) as web applications.
   - **Configuration:** Each environment (Dev, UAT) runs a separate instance of Azure App Service to ensure isolation and scalability. For production, an additional instance may be deployed. They also run on seperate resource groups, BCSAI2024-DEVOPS-STUDENTS-A-DEV and BCSAI2024-DEVOPS-STUDENTS-A-UAT respectively.
 
-- **Azure Database for PostgreSQL:**
+- **Azure Database for PostgreSQL used in DEV and UAT:**
   - **Function:** Serves as the relational database for storing all bank account data.
   - **Configuration:** A separate database instance is provisioned for each environment (Dev, UAT, etc.) to ensure data isolation and maintain security.
 
@@ -105,12 +105,16 @@ The system will require three main environments: **Local Development**, **Cloud 
 
 ## 1. Local Development Environment:
 
-- **Purpose**: Used by the developer to write, run, and test code on their local machines.
-- **Components**:
-  - Local instance of the backend (Flask) and frontend (Vue.js).
-  - A local SQLAlchemy database for testing and development purposes.
-  - Integration with Github, where branch protection rules have been configured, all local changes are updated on a branch that was pushed onto main via a pull request prior to submission. 
-- **Configuration**: In the future I will use Docker or similar container technologies to simulate the production environment locally, currently it is not in place other than.env files.
+- **Local Development environment:**
+  - **Function**: Runs the frontend (Vue.js) and backend (Flask) locally for developing and testing new features, specifically the new country attribute and the new homepage. The backend connects to a local SQLite database (local.db), while the frontend communicates with the backend through local API calls.
+  - **Configuration**: Frontend:
+	-	Vue.js runs on http://localhost:8080 using npm run serve.
+	-	Environment variables: NODE_ENV=local, VUE_APP_API_URL=http://localhost:5000.
+  - **Backend** :
+	-	Flask runs on http://localhost:5000 using flask run with FLASK_DEBUG=1.
+	-	Configuration: Uses LocalConfig to connect to sqlite:///local.db.
+	-	Environment variables: ENV=local, FLASK_DEBUG=1.
+  - **Database**: A local SQLite database (local.db) is used for data storage and testing.
 
 ## 2. Cloud Development Environment (Dev):
 
@@ -130,8 +134,38 @@ The system will require three main environments: **Local Development**, **Cloud 
   - **Database**: Azure Database for PostgreSQL.
 - **Configuration**: The UAT environment has its own separate instance of the web app and database to ensure data isolation. It mirrors the production environment, allowing for testing before production releases.
 
+# Release Strategy
 
-## Functional requirements
+The release strategy for the IE Bank system involves a structured deployment process across three main environments: **Local Development**, **Development (DEV)**, **User Acceptance Testing (UAT)**, and ultimately **Production**. This approach ensures that code and infrastructure are thoroughly tested and validated before being promoted to production.
+
+## 1. Local Development:
+- **Purpose**: Used for developing and testing features (e.g., new country attribute) locally.
+- **Process**:
+  - Developers run the frontend (Vue.js) and backend (Flask) locally with a local SQLite database (`local.db`).
+  - Once a feature is tested locally, the code is committed and pushed to the version control system (GitHub).
+
+## 2. Development Environment (DEV):
+- **Purpose**: Testing the integration of the application in a cloud environment.
+- **Deployment Process**:
+  - Changes pushed to GitHub trigger **GitHub Actions**, which run integration tests.
+  - Upon successful tests, code is automatically deployed to the **DEV environment** in **Azure App Services**.
+  - The **Azure PostgreSQL** instance is used to simulate real-world data interactions.
+  - Infrastructure and resources are provisioned using **Bicep files** with parameters specific to the DEV environment (`dev.parameters.json`).
+
+## 3. User Acceptance Testing (UAT):
+- **Purpose**: Validating the application with real-world scenarios and ensuring the feature set is complete.
+- **Deployment Process**:
+  - After DEV validation, the same codebase is promoted to the **UAT environment** using **GitHub Actions**, when the code is pull requested to be added to the main branch.
+  - The UAT infrastructure (App Services, PostgreSQL) is deployed using **Bicep** with environment-specific configurations (`uat.parameters.json`).
+  - Testers (fellow students) and the professor validate functionality, including newly introduced features (e.g., country attribute), to ensure they meet business requirements.
+
+## Infrastructure Deployment:
+- **Bicep Templates**: Used for deploying infrastructure resources across environments (App Service, PostgreSQL).
+- **Environment-Specific Parameters**:
+  - **Parameter files** (`dev.parameters.json`, `uat.parameters.json`) provide environment-specific settings.
+  - Consistent provisioning of resources across environments ensures that the system behaves the same in each stage of the release process.
+
+# Functional requirements
 
 | Requirement ID | Description | Engineering Algorithms/Business Rules | Source of Inputs | Range of Validity/Validation | Processing Requirements | Outputs Required |
 |----------------|-------------|----------------------------------------|-------------------|------------------------------|--------------------------|-------------------|
