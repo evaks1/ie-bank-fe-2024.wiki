@@ -24,17 +24,17 @@ This project enables better user experience and supports international banking f
 The following assumptions are made in the design and development of the software:
 
 1. **Availability of a hardware/software platform:**
-   - It is assumed that all necessary hardware (e.g., development machines) and software (e.g., required development tools, SDKs, libraries) will be available throughout the project lifecycle and provided by the student developing it.
-   - The project assumes the continuous availability of the Azure platform for deployment and testing and sponsorship by IE University for the paid deployment possibilities.
+   - It is assumed that all necessary hardware (e.g., computer) and software (e.g., VSCode, libraries, internet access) will be available throughout the project lifecycle and provided by the student developing it.
+   - The project assumes the continuous availability of the Azure platform for deployment and testing and sponsorship by IE University for the paid deployment possibilities. As there is a big undistributed reliance on Azure for core components like App Service, PostgreSQL, and App Service Plans Azure outages and and maintenance windows should also be taken into account, specifically during the deployment period which due to class planning falls on a one week window.
 
 2. **Developments in technology:**
-   - The project assumes no major technological disruptions during the 6-week development and deployment timeline that would impact the chosen technology stack (e.g., Flask for the backend, Vue.js for the frontend, and Azure for deployment). This comes after major technological disruptions have wreaked havoc this year. The continued availability of Azure is crucial.
+   - The project assumes no major technological disruptions during the 6-week development and deployment timeline that would impact the chosen technology stack (e.g., Flask for the backend, Vue.js for the frontend, and Azure for deployment). This comes after major technological disruptions have wreaked havoc this year. The continued availability of Azure is crucial but so is the availability of VSCode etc.
 
 3. **Availability of personnel:**
    - The project assumes that all necessary team members (developers, testers, and DevOps engineers—who are concentrated to the single student, Els, taking care of all of this) will be available throughout the development phase with no extended absences (such as sickness) that could delay the project as the submission deadline is not flexible.
 
 4. **Availability of specific equipment:**
-   - It is assumed that any required equipment or infrastructure such as access to cloud resources (Azure) will remain available and will not face limitations that could impact the project.
+   - It is assumed that any required equipment or infrastructure such as access to cloud resources (Azure) will remain available and will not face limitations that could impact the project, this includes any severe restrictions for budgeting reasons by IE university for the deployment of the application.
 
 ### Constraints:
 The following constraints are imposed on the design of the software:
@@ -42,46 +42,48 @@ The following constraints are imposed on the design of the software:
 1. **Standards (including hardware and software) imposed on the solution:**
    - The system must adhere to Azure deployment standards ensuring compatibility with Azure services such as App Services and PostgreSQL.
    - The software should comply with general web application security standards ensuring secure communication (HTTPS) and secure handling of sensitive data.
+   - The specific Frontend and Backend development strategy and tools were given to the student, with very little variation ability from those guidelines. This constraints the student from using different languages for front or backend, or makes it very difficult. Also as the overall system setup was given to the student, very little varying from it is possible.
 
 2. **Schedule:**
-   - The UAT environment must be deployed within a strict 6-week timeline from the start of development. Any delays beyond this period will impact the delivery of the project.
+   - The UAT environment must be deployed within a strict 6-week timeline from the start of development. Any delays beyond this period will not be possible as there is a hard deadline for the submission of the project and delays may be penalised.
 
 3. **Budget:**
-   - There is no budget constraint for this project since it is being sponsored by Azure development credits, meaning all development and deployment costs on Azure are covered.
+   - There is no budget constraint in terms of Azure deployment per-se for this project since it is being sponsored by IE University, meaning all development and deployment costs on Azure are covered. However there is still cost of manpower which is also free as this project is aimed at educating the developer and no fees for any other infrastructure (software, hardware) apply or are covered by the developing student.
 
 4. **Preferred Software Programming Languages:**
    - The backend is developed using Python (Flask) while the frontend is developed using JavaScript (Vue.js). These technologies have been selected and must remain consistent throughout the development process.
 
 5. **Required Development Tools:**
    - The project will use GitHub for version control, CI/CD pipelines (GitHub Actions), and Azure for deployment.
-   - Required testing tools include pytest for backend unit and functional tests and Flake8 for linting.
+   - Required testing tools include pytest for backend unit and functional tests.
 
 6. **Handling of Security Requirements:**
    - The system must ensure secure data transmission using HTTPS for all API interactions.
-   - Sensitive data (e.g., database credentials, API keys) must be securely stored using Azure Key Vault or environment variables.
+   - Sensitive data (e.g., database credentials, API keys) must be securely stored using Github Secrets, Azure Key Vault or environment variables.
 
 7. **Potential Risks:**
-   - The main risk to the project is the failure to meet the 6-week timeline, which could delay the User Acceptance Testing phase and overall project deployment.
+   - The main risk to the project is the failure to meet the 6-week timeline, which could delay the User Acceptance Testing phase and overall project deployment as there is only one student developing it.
    - There is also a risk of technological disruptions or service outages on Azure, which could impact deployment and testing.
 
 8. **Policy and Regulation:**
-   - The system must comply with any applicable data privacy regulations (e.g., GDPR, depending on the target user base), especially in handling sensitive user data.
+   - As the system is developed, tested and deployed in EU upon production it must comply with any applicable data privacy regulations (GDPR) in handling sensitive user data.
 
 ## General System Description
+<img width="578" alt="Screenshot 2024-10-14 at 15 50 55" src="https://github.com/user-attachments/assets/78207b55-ace6-45a0-9434-4ed01be17d99">
 
 ### System Context
 The proposed bank account management system consists of three main components: the **Frontend**, the **Backend**, and the **Database**. Each component plays a specific role in the overall architecture of the system.
 
 - **Frontend (Vue.js):**  
   - **Function:** The frontend is responsible for rendering the user interface and allowing users to interact with the system (e.g., creating, updating, and deleting bank accounts).
-  - **Interface:** The frontend communicates with the backend through HTTP requests (using REST API endpoints). It sends data such as form submissions (for creating and updating accounts) and receives data (e.g., account details) from the backend.
+  - **Interface:** The frontend communicates with the backend through HTTP requests (using REST API endpoints). It sends data such as form submissions (for creating and updating accounts) and receives data (e.g., account details) from the environment appropriate backend link.
 
 - **Backend (Flask API):**  
-  - **Function:** The backend acts as the core processing engine. It processes requests from the frontend, performs business logic, and interacts with the database.
+  - **Function:** The backend acts as the core data processing engine. It processes requests from the frontend, performs business logic, and interacts with the database.
   - **Interface:** The backend exposes RESTful API endpoints for the frontend to communicate with. It validates inputs, handles CRUD operations, and communicates with the database.
 
 - **Database (PostgreSQL):**  
-  - **Function:** The database stores persistent data such as user bank accounts, account details (balance, currency, country), and other relevant information.
+  - **Function:** The database stores data such as user bank account id, account details (balance, currency, country), activity status of the account.
   - **Interface:** The database interfaces with the backend using SQL queries executed through an ORM (SQLAlchemy), where data is queried, inserted, updated, or deleted.
 
 ### Infrastructure Architecture Design
@@ -90,7 +92,7 @@ The system is deployed across multiple environments: local development, cloud de
 #### Infrastructure Components:
 - **Azure App Service (Web Apps):**
   - **Function:** Hosts the frontend (Vue.js) and backend (Flask API) as web applications.
-  - **Configuration:** Each environment (Dev, UAT) runs a separate instance of Azure App Service to ensure isolation and scalability. For production, an additional instance may be deployed.
+  - **Configuration:** Each environment (Dev, UAT) runs a separate instance of Azure App Service to ensure isolation and scalability. For production, an additional instance may be deployed. They also run on seperate resource groups, BCSAI2024-DEVOPS-STUDENTS-A-DEV and BCSAI2024-DEVOPS-STUDENTS-A-UAT respectively.
 
 - **Azure Database for PostgreSQL:**
   - **Function:** Serves as the relational database for storing all bank account data.
@@ -105,21 +107,21 @@ The system will require three main environments: **Local Development**, **Cloud 
 - **Purpose**: Used by developers to write, run, and test code on their local machines.
 - **Components**:
   - Local instance of the backend (Flask) and frontend (Vue.js).
-  - A local PostgreSQL database for testing and development purposes.
-- **Configuration**: Developers will use Docker or similar container technologies to simulate the production environment locally.
+  - A local SQLAlchemy database for testing and development purposes.
+- **Configuration**: In the future I will use Docker or similar container technologies to simulate the production environment locally, currently it is not in place other than.env files.
 
 ## 2. Cloud Development Environment (Dev):
 
-- **Purpose**: A shared cloud-based environment used for team development and integration testing.
+- **Purpose**: A cloud-based environment used for integration testing.
 - **Components**:
   - **Frontend**: Hosted on Azure App Service.
   - **Backend**: Hosted on Azure App Service.
   - **Database**: Azure Database for PostgreSQL.
-- **Configuration**: This environment mirrors the UAT and Production environments closely, allowing developers to test the system in a cloud environment.
+- **Configuration**: This environment mirrors the UAT and Production environments closely, allowing for the testing of the system in a cloud environment.
 
 ## 3. User Acceptance Test (UAT) Environment:
 
-- **Purpose**: A dedicated environment for business analysts or testers to perform User Acceptance Testing.
+- **Purpose**: A dedicated environment for professors or testers to perform User Acceptance Testing.
 - **Components**:
   - **Frontend**: Hosted on Azure App Service.
   - **Backend**: Hosted on Azure App Service.
