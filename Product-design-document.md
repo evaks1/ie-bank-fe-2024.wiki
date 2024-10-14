@@ -7,6 +7,7 @@ This project enables better user experience and supports international banking f
 
 ## Objectives:
 - Develop and deploy a scalable web application.
+- Ensure efficient development on Github
 - Provide a user-friendly interface for account creation and management.
 - Allow the submission of a “country” field in account data.
 - Deploy a User Acceptance Testing (UAT) environment for testing purposes.
@@ -104,10 +105,11 @@ The system will require three main environments: **Local Development**, **Cloud 
 
 ## 1. Local Development Environment:
 
-- **Purpose**: Used by developers to write, run, and test code on their local machines.
+- **Purpose**: Used by the developer to write, run, and test code on their local machines.
 - **Components**:
   - Local instance of the backend (Flask) and frontend (Vue.js).
   - A local SQLAlchemy database for testing and development purposes.
+  - Integration with Github, where branch protection rules have been configured, all local changes are updated on a branch that was pushed onto main via a pull request prior to submission. 
 - **Configuration**: In the future I will use Docker or similar container technologies to simulate the production environment locally, currently it is not in place other than.env files.
 
 ## 2. Cloud Development Environment (Dev):
